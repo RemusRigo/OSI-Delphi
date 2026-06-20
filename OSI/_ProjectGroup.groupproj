@@ -1,0 +1,60 @@
+﻿	<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+		<PropertyGroup>
+			<ProjectGuid>{F82683A1-D647-4950-A3AD-E2B0F69876FF}</ProjectGuid>
+		</PropertyGroup>
+		<ItemGroup>
+			<Projects Include="OSI.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="Scanner.dproj">
+				<Dependencies/>
+			</Projects>
+			<Projects Include="ScannerLib.dproj">
+				<Dependencies/>
+			</Projects>
+		</ItemGroup>
+		<ProjectExtensions>
+			<Borland.Personality>Default.Personality.12</Borland.Personality>
+			<Borland.ProjectType/>
+			<BorlandProject>
+				<Default.Personality/>
+			</BorlandProject>
+		</ProjectExtensions>
+		<Target Name="OSI">
+			<MSBuild Projects="OSI.dproj"/>
+		</Target>
+		<Target Name="OSI:Clean">
+			<MSBuild Targets="Clean" Projects="OSI.dproj"/>
+		</Target>
+		<Target Name="OSI:Make">
+			<MSBuild Targets="Make" Projects="OSI.dproj"/>
+		</Target>
+		<Target Name="Scanner">
+			<MSBuild Projects="Scanner.dproj"/>
+		</Target>
+		<Target Name="Scanner:Clean">
+			<MSBuild Targets="Clean" Projects="Scanner.dproj"/>
+		</Target>
+		<Target Name="Scanner:Make">
+			<MSBuild Targets="Make" Projects="Scanner.dproj"/>
+		</Target>
+		<Target Name="ScannerLib">
+			<MSBuild Projects="ScannerLib.dproj"/>
+		</Target>
+		<Target Name="ScannerLib:Clean">
+			<MSBuild Targets="Clean" Projects="ScannerLib.dproj"/>
+		</Target>
+		<Target Name="ScannerLib:Make">
+			<MSBuild Targets="Make" Projects="ScannerLib.dproj"/>
+		</Target>
+		<Target Name="Build">
+			<CallTarget Targets="OSI;Scanner;ScannerLib"/>
+		</Target>
+		<Target Name="Clean">
+			<CallTarget Targets="OSI:Clean;Scanner:Clean;ScannerLib:Clean"/>
+		</Target>
+		<Target Name="Make">
+			<CallTarget Targets="OSI:Make;Scanner:Make;ScannerLib:Make"/>
+		</Target>
+		<Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+	</Project>
