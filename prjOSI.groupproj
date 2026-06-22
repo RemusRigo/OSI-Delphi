@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{F82683A1-D647-4950-A3AD-E2B0F69876FF}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="OSI\OSI.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="OSI\Scanner.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="OSI\ScannerLib.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="OSI">
+        <MSBuild Projects="OSI\OSI.dproj"/>
+    </Target>
+    <Target Name="OSI:Clean">
+        <MSBuild Projects="OSI\OSI.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="OSI:Make">
+        <MSBuild Projects="OSI\OSI.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Scanner">
+        <MSBuild Projects="OSI\Scanner.dproj"/>
+    </Target>
+    <Target Name="Scanner:Clean">
+        <MSBuild Projects="OSI\Scanner.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Scanner:Make">
+        <MSBuild Projects="OSI\Scanner.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ScannerLib">
+        <MSBuild Projects="OSI\ScannerLib.dproj"/>
+    </Target>
+    <Target Name="ScannerLib:Clean">
+        <MSBuild Projects="OSI\ScannerLib.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ScannerLib:Make">
+        <MSBuild Projects="OSI\ScannerLib.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="OSI;Scanner;ScannerLib"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="OSI:Clean;Scanner:Clean;ScannerLib:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="OSI:Make;Scanner:Make;ScannerLib:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
