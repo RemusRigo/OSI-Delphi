@@ -12,15 +12,20 @@ OSI: OS Information, a Windows operating system and hardware information utility
 
 ## Features
 
-* Shows Windows and hardware information read with WMI:
-  * Operating System, Boot Configuration
-  * BIOS, BaseBoard (MotherBoard), Processor
-  * Disk Drives, CD-ROM Drives, Floppy Drives/Controllers
-  * Video Controller, Display Configuration, Sound Devices
-  * Network Adapters, USB Controllers and Hubs
-* Information is read in a background thread
-* Scanner module (`Scanner.mod`) and `ScannerLib` library
-* Native Win32 app: no runtime needed
+* Shows Windows/Software/Hardware information via WMI:
+  * Operating System
+  * Boot Configuration
+  * BIOS
+  * BaseBoard (MotherBoard)
+  * Processor
+  * Disk Drives
+  * CD-ROM Drives
+  * Floppy Drives/Controllers
+  * Video Controller
+  * Display Configuration
+  * Sound Devices
+  * Network Adapters
+  * USB Controllers and Hubs
 
 
 
